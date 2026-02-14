@@ -15,7 +15,7 @@ namespace Arreglos
             do
             {
                 Console.WriteLine("Seleccione una opción");
-                Console.WriteLine("1. Ingresar notas del ciclo\n2. Mostrar notas\n3. Editar Notas\n0.Salir");
+                Console.WriteLine("1. Ingresar notas del ciclo\n2. Mostrar notas\n3. Editar Notas\n4. Promedio\n0.Salir");
 
                 if(int.TryParse(Console.ReadLine(), out int opcion))
                 {
@@ -32,7 +32,10 @@ namespace Arreglos
                             MostrarNotas();
                             break;                            
                         case 3:
-                            Console.WriteLine("En progreso...");
+                            EditarNotas();
+                            break;
+                        case 4:
+                            Promedio();
                             break;
                         default:
                             Console.WriteLine("Opción inválida");
@@ -84,6 +87,61 @@ namespace Arreglos
             }
         }
 
+        static void EditarNotas()
+        {
+            MostrarNotas();
 
+            while (true)
+            {
+                Console.WriteLine("Seleccione la nota a editar:");
+
+                // Validacion de entrada de usuario
+                if (int.TryParse(Console.ReadLine(), out int posicion))
+                {
+                    // Validacion de rangos
+                    if (posicion >= 1 && posicion <= calificaciones.Length)
+                    {
+                        while (true)
+                        {
+                            Console.WriteLine("Ingrese la nueva nota: ");
+                            // Validacion de entrada de usuario
+                            if (!double.TryParse(Console.ReadLine(), out double nuevaNota)){
+                                Console.WriteLine("La nota ingresa es invalida. Intentelo de nuevo");
+                                continue;
+                            }
+
+                            // Validacion de rangos
+                            if (!(nuevaNota >= 0 && nuevaNota <= 10))
+                            {
+                                Console.WriteLine("La nota debe estar en el rango de 1 a 10");
+                                continue;
+                            }
+
+                            // Editar la nota
+                            calificaciones[posicion-1] = nuevaNota;
+                            break;
+                        }
+                        break;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Debe seleccionar una nota correcta.");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("La nota ingresa es invalida. Intentelo de nuevo");
+                }
+            }
+
+        }
+
+        static void Promedio()
+        {
+            // Promedio = suma de los valores del arreglo / numero de elementos
+            double promedio = calificaciones.Average();
+
+            Console.WriteLine($"Promedio: {promedio}");
+        }
     }
 }
