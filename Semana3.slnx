@@ -1,4 +1,7 @@
 <Solution>
   <Project Path="Arreglos/Arreglos.csproj" Id="194377d6-45df-4bc5-a8c4-52b93e78c90f" />
+  <Project Path="CasosDeUso/CasosDeUso.csproj" Id="dd96881a-601a-40ca-9b5b-568291416a24" />
   <Project Path="EstructuraArrayList/EstructuraArrayList.csproj" Id="368e188e-2e57-4164-8214-ea3307152199" />
+  <Project Path="EstructuraColas/EstructuraColas.csproj" Id="45aed365-9ae8-4c76-9aa2-12e316b6c628" />
+  <Project Path="EstructuraPilas/EstructuraPilas.csproj" Id="51f16cc5-c3d4-4218-972d-b1fa2d9a534b" />
 </Solution>
