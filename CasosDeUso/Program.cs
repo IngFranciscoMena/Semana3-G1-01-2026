@@ -29,7 +29,7 @@ namespace CasosDeUso
 
         static void Main(string[] args)
         {
-            Caso2();
+
         }
 
         static void Caso1()
@@ -114,19 +114,40 @@ namespace CasosDeUso
 
         }
 
+        static void Caso3()
+        {
+            Queue<string> pacientes = new Queue<string>();
+
+            pacientes.Enqueue("Maria"); // 1°
+            pacientes.Enqueue("Jose");
+            pacientes.Enqueue("Carlos");
+            pacientes.Enqueue("Fatima"); // n
+
+            int cntr = pacientes.Count();
+
+            for (int i = 0; i < cntr; i++) 
+            {
+                Console.WriteLine("Se atendio al paciente: " + pacientes.Dequeue());
+            }
+
+            Console.WriteLine("N° de pacientes restantes: " + pacientes.Count);
+
+        }
+
         class HistorialNavegacion
         {
 
             // PROPIEDADES O ATRIBUTOS
 
             // 1° haciaAtras
-            Stack<string> navegacionAtras = new Stack<string>();
+            Stack<string> navegacionAtras = new Stack<string>(); // LIFO - Last In Firs Out
 
             // 2° haciaAdelante
-            Stack<string> navegacionAdelante = new Stack<string>();
+            Stack<string> navegacionAdelante = new Stack<string>(); // LIFO - Last In Firs Out
 
             string paginaActual = "";
 
+            // facebook -> youtube : facebook debe ser la pagina anterior
 
             // METODOS, ACCIONES O COMPORTAMIENTOS
             public void Visitar(string url)
